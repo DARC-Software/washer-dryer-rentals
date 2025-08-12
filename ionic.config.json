@@ -1,0 +1,7 @@
+{
+  "name": "washer-dryer-rentals",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
