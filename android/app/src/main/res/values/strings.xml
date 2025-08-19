@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">washer-dryer-rentals</string>
+    <string name="title_activity_main">washer-dryer-rentals</string>
+    <string name="package_name">com.darcsoftware.fullcycle</string>
+    <string name="custom_url_scheme">com.darcsoftware.fullcycle</string>
+</resources>

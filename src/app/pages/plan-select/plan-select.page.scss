@@ -1,0 +1,44 @@
+.wrapper {
+    height: 90%;
+    display: flex;
+    align-items: center;
+}
+
+ion-card {
+    margin: 10px 0;
+}
+
+ion-card-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 0;
+}
+
+ion-card-title {
+    font-size: 1.6rem;
+    color: rgb(76, 73, 73);
+}
+
+.price {
+    font-size: 1.6rem;
+    color: rgb(8, 181, 8);
+}
+
+h3 {
+    text-align: center;
+}
+
+ul {
+    padding: 0 1.2rem;
+    list-style-type: disc;
+}
+
+li {
+    color: #2ca2dd;
+}
+
+li::marker {
+    color: rgb(76, 73, 73);
+}

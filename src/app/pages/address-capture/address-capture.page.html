@@ -1,0 +1,81 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Delivery Address</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="wrapper">
+    <form (ngSubmit)="submit()" #f="ngForm" novalidate>
+      <ion-item>
+        <ion-input
+          label="Address line 1"
+          labelPlacement="floating"
+          required
+          [(ngModel)]="model.line1"
+          name="line1">
+        </ion-input>
+      </ion-item>
+  
+       <ion-item>
+        <ion-input
+          label="Address line 2 (optional)"
+          labelPlacement="floating"
+          [(ngModel)]="model.line2"
+          name="line2">
+        </ion-input>
+      </ion-item>
+  
+       <ion-item>
+        <ion-input
+          label="City"
+          labelPlacement="floating"
+          required
+          [(ngModel)]="model.city"
+          name="city">
+        </ion-input>
+      </ion-item>
+  
+      <ion-item>
+        <ion-select
+          label="State"
+          labelPlacement="floating"
+          interface="popover"
+          required
+          [(ngModel)]="model.state"
+          name="state">
+          @for (s of states; track $index) {
+            <ion-select-option [value]="s">{{ s }}</ion-select-option>
+          }
+        </ion-select>
+      </ion-item>
+  
+      <ion-item>
+        <ion-input
+          label="Zip code"
+          labelPlacement="floating"
+          inputmode="numeric"
+          maxlength="10"
+          required
+          [(ngModel)]="model.postalCode"
+          name="postalCode"
+          (ionInput)="normalizeZip()"
+        >
+        </ion-input>
+      </ion-item>
+  
+       <ion-item lines="none">
+        <ion-textarea
+          label="Delivery notes (optional)"
+          labelPlacement="floating"
+          autoGrow="true"
+          [(ngModel)]="model.notes"
+          name="notes"
+          placeholder="Gate code, stairs, parking details, preferred entrance...">
+        </ion-textarea>
+      </ion-item>
+  
+      <ion-button class="mt" expand="block" type="submit" [disabled]="!isValid()">Continue</ion-button>
+    </form>
+  </div>
+</ion-content>

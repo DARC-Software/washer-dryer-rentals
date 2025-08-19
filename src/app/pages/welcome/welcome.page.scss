@@ -1,0 +1,31 @@
+ion-content {
+    height: 100%;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.wrapper {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+
+.hero {
+    text-align: center;
+    
+    img {
+        padding: 1.2rem;
+        margin-bottom: 4rem;
+    }
+}
+
+.links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.rent-button {
+    width: 90%;
+}

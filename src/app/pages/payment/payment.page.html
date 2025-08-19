@@ -1,0 +1,31 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Payment</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <p>Review and pay for your rental using a secure Stripe checkout</p>
+
+  @if (summary) {
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>{{ summary.planLabel }}</ion-card-title>
+        <ion-card-subtitle>Delivery: {{ summary.deliveryDateReadable }} ({{ summary.deliveryWindow }})</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <div>{{ summary.address.line1 }}</div>
+        @if (summary.address.line2) {
+          <div>{{ summary.address.line2 }}</div>
+        }
+        <div>{{ summary.address.city }}, {{ summary.address.state }}  {{ summary.address.postalCode }}</div>
+      </ion-card-content>
+    </ion-card>
+  }
+
+  <ion-button expand="block" size="large" (click)="pay()" [disabled]="loading">
+    {{ loading ? 'Opening checkout...' : 'Pay with Stripe' }}
+  </ion-button>
+
+  <ion-button expand="block" fill="clear" (click)="back()">Back</ion-button>
+</ion-content>
